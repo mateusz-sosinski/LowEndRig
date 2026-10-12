@@ -5,6 +5,11 @@ VisualStudioVersion = 17.13.35931.197 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LowEndRig", "LowEndRig.csproj", "{724A890D-199A-4B48-8B90-B917E0F9FCB7}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementy rozwiązania", "Elementy rozwiązania", "{8FB176BD-0036-D269-15EA-F86E90622887}"
+	ProjectSection(SolutionItems) = preProject
+		README.md = README.md
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -13,6 +18,7 @@ Global
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{724A890D-199A-4B48-8B90-B917E0F9FCB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{724A890D-199A-4B48-8B90-B917E0F9FCB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{724A890D-199A-4B48-8B90-B917E0F9FCB7}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{724A890D-199A-4B48-8B90-B917E0F9FCB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{724A890D-199A-4B48-8B90-B917E0F9FCB7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
