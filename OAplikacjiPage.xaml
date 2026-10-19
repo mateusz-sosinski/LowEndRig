@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LowEndRig.OAplikacjiPage"
+             Title="O aplikacji">
+    <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="Center">
+        <Border Style="{StaticResource RigCardStyle}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="LowEndRing v1.0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Primary}"></Label>
+                <Label Text="Autor: Mateusz Sosiński" FontSize="16" TextColor="White"></Label>
+                <Label Text="Aplikacja służy jako mobilny asystent do zarządzania tempem, strojeniem i ustawieniami wzmacniacza." FontSize="14" TextColor="lightgray"></Label>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentPage>

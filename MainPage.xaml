@@ -9,30 +9,16 @@
           Padding="20"
           RowSpacing="16">
 
-        <Border Grid.Row="0"
-                Style="{StaticResource RigCardStyle}">
-            <HorizontalStackLayout Spacing="16"
-                                   VerticalOptions="Center">
-                <Image Source="bass.png"
-                       HeightRequest="56"
-                       WidthRequest="56" />
-                <VerticalStackLayout VerticalOptions="Center">
-                    <Label Text="LowEndRig"
-                           FontSize="26"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource Primary}" />
-                    <Label Text="Bass Tuner &amp; Amp Rig Assistant"
-                           FontSize="14"
-                           TextColor="LightGray" />
-                </VerticalStackLayout>
-            </HorizontalStackLayout>
-        </Border>
+        
 
-        <Border Grid.Row="1"
+        <Border Grid.Row="0"
                 Style="{StaticResource RigCardStyle}"
                 VerticalOptions="Start">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnRigTapped" CommandParameter="1"></TapGestureRecognizer>
+            </Border.GestureRecognizers>
             <VerticalStackLayout Spacing="10">
-                <Label Text="ACTIVE STAGE RIG"
+                <Label Text="ACTIVE STAGE RIG 1"
                        FontSize="12"
                        FontAttributes="Bold"
                        TextColor="{StaticResource Primary}" />
@@ -63,16 +49,20 @@
                        TextColor="Gray" />
             </VerticalStackLayout>
         </Border>
-
-        <Grid Grid.Row="2"
-              ColumnDefinitions="*,*"
-              ColumnSpacing="12">
-            <Button Grid.Column="0"
-                    Text="Open Tuner" />
-            <Button Grid.Column="1"
-                    Text="Add Song Rig" />
-        </Grid>
+        
+        <Border Style="{StaticResource RigCardStyle}" Grid.Row="1">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnRigTapped" CommandParameter="2"></TapGestureRecognizer>
+            </Border.GestureRecognizers>
+            <VerticalStackLayout Spacing="10">
+                <Label Text="ACTIVE STAGE RIG 1" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                <Label Text="Song: Hysteria" FontSize="22" FontAttributes="Bold" TextColor="White" />
+                <Label Text="Tuning: Standard E (E A D G)" FontSize="16" TextColor="White" />
+            </VerticalStackLayout>
+        </Border>
+        
 
     </Grid>
+    
 
 </ContentPage>
