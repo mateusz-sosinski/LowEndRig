@@ -19,6 +19,6 @@ public partial class SzczegolyPage : ContentPage
 	}
 	private async void OnBackButtonClicked(object sender, EventArgs e)
 	{
-		await Shell.Current.GoToAsync(RigNumber);
+		await Shell.Current.GoToAsync("..");
 	}
 }

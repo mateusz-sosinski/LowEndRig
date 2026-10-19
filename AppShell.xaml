@@ -11,11 +11,11 @@
             Title="Repertuar"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage"
-            Icon="bass.png"/>
+            Icon="music_note.svg"/>
         <ShellContent
             Title="O aplikacji"
             ContentTemplate="{DataTemplate local:OAplikacjiPage}"
             Route="AboutPage"
-            Icon="info.png"/>
+            Icon="question_mark.svg"/>
     </TabBar>
 </Shell>

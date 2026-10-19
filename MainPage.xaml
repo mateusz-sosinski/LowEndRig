@@ -55,9 +55,31 @@
                 <TapGestureRecognizer Tapped="OnRigTapped" CommandParameter="2"></TapGestureRecognizer>
             </Border.GestureRecognizers>
             <VerticalStackLayout Spacing="10">
-                <Label Text="ACTIVE STAGE RIG 1" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
-                <Label Text="Song: Hysteria" FontSize="22" FontAttributes="Bold" TextColor="White" />
-                <Label Text="Tuning: Standard E (E A D G)" FontSize="16" TextColor="White" />
+                <Label Text="ACTIVE STAGE RIG 2" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                <Label Text="Song: Hysteria"
+       FontSize="22"
+       FontAttributes="Bold"
+       TextColor="White" />
+
+                <Label Text="Tuning: Standard E (E A D G)"
+       FontSize="16"
+       TextColor="White" />
+
+                <Label Text="Tempo: 93 BPM"
+       FontSize="16"
+       TextColor="White" />
+
+                <Label Text="Drop Required: No"
+       FontSize="16"
+       TextColor="White" />
+
+                <Label Text="Amp EQ: Gain 7.0 | Bass 8.0 | Mid 5.5 | Treble 7.5"
+       FontSize="15"
+       TextColor="{StaticResource Primary}" />
+
+                <Label Text="Last Practiced: 2026-10-12"
+       FontSize="13"
+       TextColor="Gray" />
             </VerticalStackLayout>
         </Border>
         
