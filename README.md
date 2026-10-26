@@ -12,3 +12,7 @@
 | 3. | `Bpm` | `int` (Liczba ca³kowita) | Tempo utworu w uderzeniach na minutê | Liczba ca³kowita z przedzia³u `30–300` |
 | 4. | `AmpGain` | `double` (Liczba zmiennoprzecinkowa) | Ustawienie ga³ki Gain na wzmacniaczu | Zakres `0.0–10.0` |
 | 5. | `AmpBass` | `double` (Liczba zmiennoprzecinkowa) | Ustawienie niskich tonów (Bass) | Zakres `0.0–10.0` |
+| 6. | `AmpMid` | `double` (Liczba zmiennoprzecinkowa) | Ustawienie œrednich tonów (Mid) | Zakres `0.0–10.0` |
+| 7. | `AmpTreble` | `double` (Liczba zmiennoprzecinkowa) | Ustawienie wysokich tonów (Treble) | Zakres `0.0–10.0` |
+| 8. | `IsDropTuning`| `bool` (Prawda/Fa³sz) | Czy strój wymaga przestrojenia (Drop) | `true` lub `false` |
+| 9. | `LastPracticed`| `DateTime` (Data) | Data ostatniej próby utworu | Automatyczna |
