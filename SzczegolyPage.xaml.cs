@@ -1,22 +1,12 @@
-using LowEndRig.Models;
+using LowEndRig.ViewModels;
 
 namespace LowEndRig;
 
-[QueryProperty(nameof(RigParametr), "WybranyRig")]
 public partial class SzczegolyPage : ContentPage
 {
-    public SongRig RigParametr
-    {
-        set => BindingContext = value;
-    }
-
-    public SzczegolyPage()
+    public SzczegolyPage(SzczegolyViewModel viewModel)
     {
         InitializeComponent();
-    }
-
-    private async void OnBackButtonClicked(object sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync("..");
+        BindingContext = viewModel;
     }
 }

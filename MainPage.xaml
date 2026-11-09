@@ -3,14 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:LowEndRig.Models"
              xmlns:local="clr-namespace:LowEndRig"
+             xmlns:vm="clr-namespace:LowEndRig.ViewModels"
              x:Class="LowEndRig.MainPage"
-             x:DataType="local:MainPage"
+             x:DataType="vm:SongRigsViewModel"
              Title="LowEndRig"
              BackgroundColor="{StaticResource PrimaryDark}">
 
     <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="16">
-
-        
         <Border Grid.Row="0" Style="{StaticResource RigCardStyle}">
             <HorizontalStackLayout Spacing="16" VerticalOptions="Center">
                 <Image Source="bass.png" HeightRequest="56" WidthRequest="56" />
@@ -21,11 +20,18 @@
             </HorizontalStackLayout>
         </Border>
 
-        
-        <CollectionView Grid.Row="1" ItemsSource="{Binding SongRigs}" SelectionMode="Single" SelectionChanged="OnRzeczWybrana" EmptyView="Brak zapisanych konfiguracji. Dodaj pierwsza ponizej.">
+        <CollectionView Grid.Row="1" ItemsSource="{Binding SongRigs}" EmptyView="Brak zapisanych konfiguracji.">
+            <CollectionView.Header>
+                <Label Text="{Binding LiczbaKonfiguracji, StringFormat='Zapisane konfiguracje: {0}'}" TextColor="{StaticResource Primary}" FontSize="14" FontAttributes="Bold" Margin="0,0,0,10" />
+            </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:SongRig">
                     <Border Style="{StaticResource RigCardStyle}" Margin="0,0,0,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Command="{Binding PokazSzczegolyCommand, Source={RelativeSource AncestorType={x:Type vm:SongRigsViewModel}}}" 
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="5">
                             <Label Text="{Binding Title}" FontSize="22" FontAttributes="Bold" TextColor="White" />
                             <Label Text="{Binding Tuning, StringFormat='Tuning: {0}'}" FontSize="16" TextColor="LightGray" />
@@ -36,12 +42,9 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        
         <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
             <Button Grid.Column="0" Text="Open Tuner" TextColor="White" />
-            <Button Grid.Column="1" Text="Add Song Rig" TextColor="White" Clicked="OnDodajClicked" />
+            <Button Grid.Column="1" Text="Add Song Rig" TextColor="White" Command="{Binding DodajCommand}" />
         </Grid>
-
     </Grid>
-
 </ContentPage>

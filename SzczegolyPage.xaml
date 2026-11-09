@@ -2,43 +2,34 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:LowEndRig.Models"
+             xmlns:vm="clr-namespace:LowEndRig.ViewModels"
              x:Class="LowEndRig.SzczegolyPage"
-             x:DataType="models:SongRig"
+             x:DataType="vm:SzczegolyViewModel"
              Title="Szczegoly utworu"
              BackgroundColor="{StaticResource PrimaryDark}">
 
     <VerticalStackLayout Padding="20" Spacing="20">
-
         <Border Style="{StaticResource RigCardStyle}">
             <VerticalStackLayout Spacing="10">
-                <Label Text="{Binding Title}" FontSize="28" FontAttributes="Bold" TextColor="White" />
-
+                <Label Text="{Binding WybranyRig.Title}" FontSize="28" FontAttributes="Bold" TextColor="White" />
                 <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" ColumnSpacing="15" RowSpacing="10">
-
                     <Label Grid.Row="0" Grid.Column="0" Text="TUNING" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding Tuning}" FontSize="16" TextColor="White" />
-
+                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding WybranyRig.Tuning}" FontSize="16" TextColor="White" />
                     <Label Grid.Row="1" Grid.Column="0" Text="BPM" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding Bpm}" FontSize="16" TextColor="White" />
-
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding WybranyRig.Bpm}" FontSize="16" TextColor="White" />
                     <Label Grid.Row="2" Grid.Column="0" Text="GAIN" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding AmpGain}" FontSize="16" TextColor="White" />
-
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding WybranyRig.AmpGain}" FontSize="16" TextColor="White" />
                     <Label Grid.Row="3" Grid.Column="0" Text="EQ BASS" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding AmpBass}" FontSize="16" TextColor="White" />
-
+                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding WybranyRig.AmpBass}" FontSize="16" TextColor="White" />
                     <Label Grid.Row="4" Grid.Column="0" Text="EQ MID" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding AmpMid}" FontSize="16" TextColor="White" />
-
+                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding WybranyRig.AmpMid}" FontSize="16" TextColor="White" />
                     <Label Grid.Row="5" Grid.Column="0" Text="EQ TREBLE" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="5" Grid.Column="1" Text="{Binding AmpTreble}" FontSize="16" TextColor="White" />
-
+                    <Label Grid.Row="5" Grid.Column="1" Text="{Binding WybranyRig.AmpTreble}" FontSize="16" TextColor="White" />
                     <Label Grid.Row="6" Grid.Column="0" Text="PRACTICED" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="6" Grid.Column="1" Text="{Binding LastPracticed, StringFormat='{0:d MMMM yyyy}'}" FontSize="16" TextColor="White" />
+                    <Label Grid.Row="6" Grid.Column="1" Text="{Binding WybranyRig.LastPracticed, StringFormat='{0:d MMMM yyyy}'}" FontSize="16" TextColor="White" />
                 </Grid>
             </VerticalStackLayout>
         </Border>
-
-        <Button Text="Wroc" Clicked="OnBackButtonClicked" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+        <Button Text="Wroc" Command="{Binding WrocCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
     </VerticalStackLayout>
 </ContentPage>
