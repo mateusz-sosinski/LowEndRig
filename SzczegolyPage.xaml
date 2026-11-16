@@ -30,6 +30,9 @@
                 </Grid>
             </VerticalStackLayout>
         </Border>
-        <Button Text="Wroc" Command="{Binding WrocCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+            <Button Grid.Column="0" Text="Wroc" Command="{Binding WrocCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+            <Button Grid.Column="1" Text="Usun" Command="{Binding UsunCommand}" BackgroundColor="DarkRed" TextColor="White" />
+        </Grid>
     </VerticalStackLayout>
 </ContentPage>

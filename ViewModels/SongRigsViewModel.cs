@@ -2,32 +2,40 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LowEndRig.Models;
+using LowEndRig.Services;
 
 namespace LowEndRig.ViewModels;
 
 public partial class SongRigsViewModel : ObservableObject
 {
-    public ObservableCollection<SongRig> SongRigs { get; } = new()
-    {
-        new SongRig { Title = "Killing in the Name", Tuning = "Drop D", Bpm = 89, AmpGain = 7.0, AmpBass = 8.0, AmpMid = 5.5, AmpTreble = 7.5, IsDropTuning = true, LastPracticed = new DateTime(2026, 10, 12) },
-        new SongRig { Title = "Hysteria", Tuning = "Standard E", Bpm = 94, AmpGain = 9.0, AmpBass = 6.0, AmpMid = 8.0, AmpTreble = 6.0, IsDropTuning = false, LastPracticed = new DateTime(2026, 10, 15) },
-        new SongRig { Title = "Bring Me to Life", Tuning = "Standard E", Bpm = 95, AmpGain = 7.5, AmpBass = 7.5, AmpMid = 5.0, AmpTreble = 6.5, IsDropTuning = false, LastPracticed = new DateTime(2026, 10, 18) },
-        new SongRig { Title = "Supermassive Black Hole", Tuning = "Standard E", Bpm = 120, AmpGain = 8.5, AmpBass = 7.0, AmpMid = 7.0, AmpTreble = 6.0, IsDropTuning = false, LastPracticed = new DateTime(2026, 10, 20) },
-        new SongRig { Title = "Creep", Tuning = "Standard E", Bpm = 92, AmpGain = 4.0, AmpBass = 8.0, AmpMid = 5.0, AmpTreble = 5.0, IsDropTuning = false, LastPracticed = new DateTime(2026, 10, 25) }
-    };
+    public ObservableCollection<SongRig> SongRigs { get; } = new();
 
     [ObservableProperty]
     private int _liczbaKonfiguracji;
 
-    public SongRigsViewModel()
+    private readonly RigDatabase _baza;
+
+    public SongRigsViewModel(RigDatabase baza)
     {
+        _baza = baza;
+    }
+
+    [RelayCommand]
+    public async Task Wczytaj()
+    {
+        var zapisane = await _baza.PobierzWszystkieAsync();
+        SongRigs.Clear();
+        foreach (var rig in zapisane)
+        {
+            SongRigs.Add(rig);
+        }
         LiczbaKonfiguracji = SongRigs.Count;
     }
 
     [RelayCommand]
-    private void Dodaj()
+    private async Task Dodaj()
     {
-        SongRigs.Add(new SongRig
+        var nowyRig = new SongRig
         {
             Title = "Nowy Utwor",
             Tuning = "Standard E",
@@ -38,8 +46,9 @@ public partial class SongRigsViewModel : ObservableObject
             AmpTreble = 5.0,
             IsDropTuning = false,
             LastPracticed = DateTime.Now
-        });
-        LiczbaKonfiguracji = SongRigs.Count;
+        };
+        await _baza.ZapiszAsync(nowyRig);
+        await Wczytaj();
     }
 
     [RelayCommand]

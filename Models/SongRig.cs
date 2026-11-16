@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SQLite;
 
 namespace LowEndRig.Models
 {
     public class SongRig
     {
+        public int Id { get; set; }
         public string Title { get; set; } = string.Empty;
         public string Tuning { get; set; } = "Standard E";
         public int Bpm {  get; set; }

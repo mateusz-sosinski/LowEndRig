@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using LowEndRig.ViewModels;
+using LowEndRig.Services;
 
 namespace LowEndRig
 {
@@ -19,11 +20,13 @@ namespace LowEndRig
             builder.Services.AddSingleton<SongRigsViewModel>();
             builder.Services.AddTransient<SzczegolyPage>();
             builder.Services.AddTransient<SzczegolyViewModel>();
+            builder.Services.AddSingleton<RigDatabase>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
+
         }
     }
 }
