@@ -9,6 +9,7 @@ namespace LowEndRig.Models
 {
     public class SongRig
     {
+        [SQLite.PrimaryKey, SQLite.AutoIncrement]
         public int Id { get; set; }
         public string Title { get; set; } = string.Empty;
         public string Tuning { get; set; } = "Standard E";

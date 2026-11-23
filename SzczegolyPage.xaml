@@ -30,9 +30,11 @@
                 </Grid>
             </VerticalStackLayout>
         </Border>
-        <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
             <Button Grid.Column="0" Text="Wroc" Command="{Binding WrocCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
-            <Button Grid.Column="1" Text="Usun" Command="{Binding UsunCommand}" BackgroundColor="DarkRed" TextColor="White" />
+            <Button Grid.Column="1" Text="Edytuj" Command="{Binding EdytujCommand}" BackgroundColor="DarkGoldenrod" TextColor="White" />
+            <Button Grid.Column="2" Text="Usun" Command="{Binding UsunCommand}" BackgroundColor="DarkRed" TextColor="White" />
         </Grid>
     </VerticalStackLayout>
 </ContentPage>

@@ -12,7 +12,7 @@ public class RigDatabase
         if (_db is not null)
             return _db;
 
-        string sciezka = Path.Combine(FileSystem.AppDataDirectory, "rigs_nowa.db3");
+        string sciezka = Path.Combine(FileSystem.AppDataDirectory, "rigs_v3.db3");
         _db = new SQLiteAsyncConnection(sciezka);
 
         await _db.CreateTableAsync<SongRig>();

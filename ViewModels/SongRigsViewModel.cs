@@ -35,20 +35,7 @@ public partial class SongRigsViewModel : ObservableObject
     [RelayCommand]
     private async Task Dodaj()
     {
-        var nowyRig = new SongRig
-        {
-            Title = "Nowy Utwor",
-            Tuning = "Standard E",
-            Bpm = 100,
-            AmpGain = 5.0,
-            AmpBass = 5.0,
-            AmpMid = 5.0,
-            AmpTreble = 5.0,
-            IsDropTuning = false,
-            LastPracticed = DateTime.Now
-        };
-        await _baza.ZapiszAsync(nowyRig);
-        await Wczytaj();
+        await Shell.Current.GoToAsync(nameof(FormularzPage));
     }
 
     [RelayCommand]

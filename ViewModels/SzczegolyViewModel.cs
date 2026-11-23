@@ -32,6 +32,16 @@ public partial class SzczegolyViewModel : ObservableObject, IQueryAttributable
     }
 
     [RelayCommand]
+    private async Task Edytuj()
+    {
+        if (WybranyRig == null) return;
+        await Shell.Current.GoToAsync(nameof(FormularzPage), new ShellNavigationQueryParameters
+        {
+            ["WybranyRig"] = WybranyRig
+        });
+    }
+
+    [RelayCommand]
     private async Task Usun()
     {
         if (WybranyRig == null) return;

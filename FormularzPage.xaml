@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:LowEndRig.ViewModels"
+             x:Class="LowEndRig.FormularzPage"
+             x:DataType="vm:FormularzViewModel"
+             Title="{Binding TytulStrony}"
+             BackgroundColor="{StaticResource PrimaryDark}">
+
+    <Grid RowDefinitions="*,Auto" Padding="20" RowSpacing="16">
+        <ScrollView Grid.Row="0">
+            <Border Style="{StaticResource RigCardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="TYTUL UTWORU" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Entry Text="{Binding Title}" Placeholder="np. Schism" TextColor="White" PlaceholderColor="Gray" />
+                    <Label Text="{Binding BladTytulu}" TextColor="Tomato" FontSize="12" />
+
+                    <Label Text="TEMPO (BPM)" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Entry Text="{Binding BpmTekst}" Placeholder="np. 108" Keyboard="Numeric" TextColor="White" PlaceholderColor="Gray" />
+                    <Label Text="{Binding BladBpm}" TextColor="Tomato" FontSize="12" />
+
+                    <Label Text="STROJENIE" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Picker ItemsSource="{Binding Strojenia}" SelectedItem="{Binding Tuning}" TextColor="White" TitleColor="Gray" />
+
+                    <Label Text="{Binding AmpGain, StringFormat='GAIN: {0:F1}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Slider Value="{Binding AmpGain}" Minimum="0" Maximum="10" />
+
+                    <Label Text="{Binding AmpBass, StringFormat='EQ BASS: {0:F1}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Slider Value="{Binding AmpBass}" Minimum="0" Maximum="10" />
+
+                    <Label Text="{Binding AmpMid, StringFormat='EQ MID: {0:F1}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Slider Value="{Binding AmpMid}" Minimum="0" Maximum="10" />
+
+                    <Label Text="{Binding AmpTreble, StringFormat='EQ TREBLE: {0:F1}'}" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Slider Value="{Binding AmpTreble}" Minimum="0" Maximum="10" />
+
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Label Grid.Column="0" Text="DROP TUNING" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding IsDropTuning}" />
+                    </Grid>
+
+                    <Label Text="OSTATNIO CWICZONY" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <DatePicker Date="{Binding LastPracticed}" Format="d MMMM yyyy" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Grid.Column="0" Text="Anuluj" Command="{Binding AnulujCommand}" BackgroundColor="DimGray" TextColor="White" />
+            <Button Grid.Column="1" Text="Zapisz" Command="{Binding ZapiszCommand}" TextColor="White">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Disabled">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Gray" />
+                                    <Setter Property="TextColor" Value="LightGray" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Button>
+        </Grid>
+    </Grid>
+</ContentPage>
