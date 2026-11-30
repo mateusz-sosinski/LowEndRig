@@ -11,6 +11,17 @@
         <ScrollView Grid.Row="0">
             <Border Style="{StaticResource RigCardStyle}">
                 <VerticalStackLayout Spacing="12">
+                    <Label Text="ZDJECIE SPRZETU" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    <Grid ColumnDefinitions="100,*" ColumnSpacing="14">
+                        <Border Grid.Column="0" WidthRequest="100" HeightRequest="100" StrokeShape="RoundRectangle 12" Stroke="{StaticResource Primary}" Padding="0">
+                            <Image Source="{Binding ImagePath, TargetNullValue='bass.png'}" Aspect="AspectFill" WidthRequest="100" HeightRequest="100" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                            <Button Text="Zrob zdjecie" Command="{Binding ZrobZdjecieCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                            <Button Text="Z galerii" Command="{Binding WybierzZGaleriiCommand}" BackgroundColor="DimGray" TextColor="White" />
+                        </VerticalStackLayout>
+                    </Grid>
+
                     <Label Text="TYTUL UTWORU" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
                     <Entry Text="{Binding Title}" Placeholder="np. Schism" TextColor="White" PlaceholderColor="Gray" />
                     <Label Text="{Binding BladTytulu}" TextColor="Tomato" FontSize="12" />

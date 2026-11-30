@@ -57,6 +57,9 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     private DateTime _lastPracticed = DateTime.Today;
 
+    [ObservableProperty]
+    private string? _imagePath;
+
     public FormularzViewModel(RigDatabase baza)
     {
         _baza = baza;
@@ -104,9 +107,70 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
             AmpTreble = rig.AmpTreble;
             IsDropTuning = rig.IsDropTuning;
             LastPracticed = rig.LastPracticed;
+            ImagePath = rig.ImagePath;
             Sprawdz();
             ZapiszCommand.NotifyCanExecuteChanged();
         }
+    }
+
+    private async Task<string> ZapiszPlikZdjeciaAsync(FileResult plik)
+    {
+        string rozszerzenie = Path.GetExtension(plik.FileName);
+        if (string.IsNullOrWhiteSpace(rozszerzenie))
+            rozszerzenie = ".jpg";
+
+        string nazwaPliku = $"rig_{Guid.NewGuid()}{rozszerzenie}";
+        string sciezka = Path.Combine(FileSystem.AppDataDirectory, nazwaPliku);
+
+        using Stream zrodlo = await plik.OpenReadAsync();
+        using FileStream cel = File.OpenWrite(sciezka);
+        await zrodlo.CopyToAsync(cel);
+
+        return sciezka;
+    }
+
+    [RelayCommand]
+    private async Task ZrobZdjecie()
+    {
+        var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+        if (status != PermissionStatus.Granted)
+        {
+            status = await Permissions.RequestAsync<Permissions.Camera>();
+        }
+
+        if (status != PermissionStatus.Granted)
+        {
+            await Shell.Current.DisplayAlert(
+                "Brak dostepu do aparatu",
+                "Bez zgody na aparat mozesz wybrac zdjecie z galerii.",
+                "OK");
+            return;
+        }
+
+        if (!MediaPicker.Default.IsCaptureSupported)
+        {
+            await Shell.Current.DisplayAlert(
+                "Aparat niedostepny",
+                "To urzadzenie nie obsluguje aparatu. Wybierz zdjecie z galerii.",
+                "OK");
+            return;
+        }
+
+        var plik = await MediaPicker.Default.CapturePhotoAsync();
+        if (plik == null)
+            return;
+
+        ImagePath = await ZapiszPlikZdjeciaAsync(plik);
+    }
+
+    [RelayCommand]
+    private async Task WybierzZGalerii()
+    {
+        var plik = await MediaPicker.Default.PickPhotoAsync();
+        if (plik == null)
+            return;
+
+        ImagePath = await ZapiszPlikZdjeciaAsync(plik);
     }
 
     [RelayCommand(CanExecute = nameof(MoznaZapisac))]
@@ -123,7 +187,8 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
             AmpMid = Math.Round(AmpMid, 1),
             AmpTreble = Math.Round(AmpTreble, 1),
             IsDropTuning = IsDropTuning,
-            LastPracticed = LastPracticed
+            LastPracticed = LastPracticed,
+            ImagePath = string.IsNullOrWhiteSpace(ImagePath) ? null : ImagePath
         };
 
         await _baza.ZapiszAsync(rig);

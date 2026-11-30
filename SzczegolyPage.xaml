@@ -8,33 +8,40 @@
              Title="Szczegoly utworu"
              BackgroundColor="{StaticResource PrimaryDark}">
 
-    <VerticalStackLayout Padding="20" Spacing="20">
-        <Border Style="{StaticResource RigCardStyle}">
-            <VerticalStackLayout Spacing="10">
-                <Label Text="{Binding WybranyRig.Title}" FontSize="28" FontAttributes="Bold" TextColor="White" />
-                <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" ColumnSpacing="15" RowSpacing="10">
-                    <Label Grid.Row="0" Grid.Column="0" Text="TUNING" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding WybranyRig.Tuning}" FontSize="16" TextColor="White" />
-                    <Label Grid.Row="1" Grid.Column="0" Text="BPM" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding WybranyRig.Bpm}" FontSize="16" TextColor="White" />
-                    <Label Grid.Row="2" Grid.Column="0" Text="GAIN" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding WybranyRig.AmpGain}" FontSize="16" TextColor="White" />
-                    <Label Grid.Row="3" Grid.Column="0" Text="EQ BASS" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding WybranyRig.AmpBass}" FontSize="16" TextColor="White" />
-                    <Label Grid.Row="4" Grid.Column="0" Text="EQ MID" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding WybranyRig.AmpMid}" FontSize="16" TextColor="White" />
-                    <Label Grid.Row="5" Grid.Column="0" Text="EQ TREBLE" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="5" Grid.Column="1" Text="{Binding WybranyRig.AmpTreble}" FontSize="16" TextColor="White" />
-                    <Label Grid.Row="6" Grid.Column="0" Text="PRACTICED" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
-                    <Label Grid.Row="6" Grid.Column="1" Text="{Binding WybranyRig.LastPracticed, StringFormat='{0:d MMMM yyyy}'}" FontSize="16" TextColor="White" />
-                </Grid>
-            </VerticalStackLayout>
-        </Border>
+    <Grid RowDefinitions="*,Auto" Padding="20" RowSpacing="16">
+        <ScrollView Grid.Row="0">
+            <Border Style="{StaticResource RigCardStyle}">
+                <VerticalStackLayout Spacing="14">
+                    <Border HeightRequest="180" StrokeShape="RoundRectangle 12" Stroke="{StaticResource Primary}" Padding="0">
+                        <Image Source="{Binding WybranyRig.ImagePath, TargetNullValue='bass.png'}" Aspect="AspectFill" HeightRequest="180" />
+                    </Border>
 
-        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Label Text="{Binding WybranyRig.Title}" FontSize="28" FontAttributes="Bold" TextColor="White" />
+
+                    <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" ColumnSpacing="15" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="TUNING" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding WybranyRig.Tuning}" FontSize="16" TextColor="White" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="BPM" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding WybranyRig.Bpm}" FontSize="16" TextColor="White" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="GAIN" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding WybranyRig.AmpGain}" FontSize="16" TextColor="White" />
+                        <Label Grid.Row="3" Grid.Column="0" Text="EQ BASS" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding WybranyRig.AmpBass}" FontSize="16" TextColor="White" />
+                        <Label Grid.Row="4" Grid.Column="0" Text="EQ MID" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding WybranyRig.AmpMid}" FontSize="16" TextColor="White" />
+                        <Label Grid.Row="5" Grid.Column="0" Text="EQ TREBLE" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
+                        <Label Grid.Row="5" Grid.Column="1" Text="{Binding WybranyRig.AmpTreble}" FontSize="16" TextColor="White" />
+                        <Label Grid.Row="6" Grid.Column="0" Text="PRACTICED" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Primary}" VerticalOptions="Center"/>
+                        <Label Grid.Row="6" Grid.Column="1" Text="{Binding WybranyRig.LastPracticed, StringFormat='{0:d MMMM yyyy}'}" FontSize="16" TextColor="White" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="10">
             <Button Grid.Column="0" Text="Wroc" Command="{Binding WrocCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
             <Button Grid.Column="1" Text="Edytuj" Command="{Binding EdytujCommand}" BackgroundColor="DarkGoldenrod" TextColor="White" />
             <Button Grid.Column="2" Text="Usun" Command="{Binding UsunCommand}" BackgroundColor="DarkRed" TextColor="White" />
         </Grid>
-    </VerticalStackLayout>
+    </Grid>
 </ContentPage>

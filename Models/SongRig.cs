@@ -20,5 +20,6 @@ namespace LowEndRig.Models
         public double AmpTreble {  get; set; }
         public bool IsDropTuning {  get; set; }
         public DateTime LastPracticed { get; set; }
+        public string? ImagePath {  get; set; } 
     }
 }
